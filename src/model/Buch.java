@@ -16,7 +16,7 @@ public class Buch extends Bibliothek implements Ausleihbar, Bewertbar {
     }
 
     @Override
-    boolean void ausleihen(String ausleiher) {
+    public void ausleihen(String ausleiher) {
         if (!isIstAusgeliehen()) { // Verwendung der Getter-Methode
             /*
              * Direkte Zuweisung des privaten Attribut ist hier nicht nötig,
@@ -41,7 +41,7 @@ public class Buch extends Bibliothek implements Ausleihbar, Bewertbar {
     }
 
     @Override
-    public boolean isIstAusgeliehen() {
+    public boolean istAusgeliehen() {
         return isIstAusgeliehen();
     }
 
@@ -54,6 +54,12 @@ public class Buch extends Bibliothek implements Ausleihbar, Bewertbar {
             System.out.println("Die Bewertung muss zwischen 1 und 5 liegen.");
         }
     }
+
+    @Override
+    public double getBewertung(){ return bewertung; }
+
+    public int getSeitenzahl(){ return seitenzahl; }
+    public void setSeitenzahl(int seitenzahl){ this.seitenzahl = seitenzahl; }
 
     @Override
     public void anzeigen() {
